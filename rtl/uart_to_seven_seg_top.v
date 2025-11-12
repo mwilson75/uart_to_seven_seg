@@ -1,0 +1,33 @@
+module uart_to_seven_seg_top #(parameter BAUD_RATE = 115200,
+                               parameter DATA_BITS = 8,
+                               parameter STOP_BITS = 1,
+                               parameter CLK_RATE = 25000000)
+(
+    input clk,
+    input incoming_data,
+    input reset,
+    output reg [6:0] seg0,
+    output reg [6:0] seg1
+);
+wire [DATA_BITS - 1 : 0] to_seven_seg;
+uart_rx #(.BAUD_RATE(BAUD_RATE),.CLK_RATE(CLK_RATE),.DATA_BITS(DATA_BITS)) uart_inst
+(
+    .clk(clk),
+    .reset(reset),
+    .incoming_data(incoming_data),
+    .data(to_seven_seg)
+);
+
+seven_seg_driver_decimal seven_seg_ones
+(
+    .number(to_seven_seg[3:0]),
+    .display_out(seg0)
+);
+
+seven_seg_driver_decimal seven_seg_tens
+(
+    .number(to_seven_seg[7:4]),
+    .display_out(seg1)
+);
+
+endmodule
