@@ -11,7 +11,8 @@ module uart_to_seven_seg_top #(parameter BAUD_RATE = 115200,
 );
 wire [DATA_BITS - 1 : 0] to_seven_seg;
 wire data_valid;
-reg [6:0] ones, tens,r_seg0,r_seg1;
+reg [6:0] r_seg0,r_seg1;
+wire [6:0] ones, tens;
 uart_rx #(.BAUD_RATE(BAUD_RATE),.CLK_RATE(CLK_RATE),.DATA_BITS(DATA_BITS)) uart_inst
 (
     .clk(clk),
