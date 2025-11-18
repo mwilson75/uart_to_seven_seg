@@ -22,13 +22,13 @@ uart_rx #(.BAUD_RATE(BAUD_RATE),.CLK_RATE(CLK_RATE),.DATA_BITS(DATA_BITS)) uart_
     .data(to_seven_seg)
 );
 
-seven_seg_driver_decimal seven_seg_ones
+seven_seg_driver seven_seg_ones
 (
     .number(to_seven_seg[3:0]),
     .display_out(ones)
 );
 
-seven_seg_driver_decimal seven_seg_tens
+seven_seg_driver seven_seg_tens
 (
     .number(to_seven_seg[7:4]),
     .display_out(tens)
